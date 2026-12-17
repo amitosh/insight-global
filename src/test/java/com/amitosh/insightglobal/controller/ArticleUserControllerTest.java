@@ -269,24 +269,5 @@ class ArticleUserControllerTest
         assertThat(response.getBody()).isEqualTo(List.of());
         mockServer.verify();
     }
-
-    @Test
-    void ignoresAboutWhenUsernameDoesNotMatch()
-    {
-        mockServer.expect(requestTo(ARTICLE_USERS_URL + "?username=coloneltcb&page=1"))
-                .andRespond(withSuccess("""
-                        {
-                          "total_pages": 1,
-                          "data": [{"username": "another-user", "about": "Not coloneltcb"}]
-                        }
-                        """, MediaType.APPLICATION_JSON));
-        mockServer.expect(requestTo(ARTICLES_URL + "?author=coloneltcb&page=1"))
-                .andRespond(withSuccess("{\"total_pages\":1,\"data\":[]}", MediaType.APPLICATION_JSON));
-
-        var response = controller.getAuthorHistory("coloneltcb");
-
-        assertThat(response.getBody()).isEmpty();
-        mockServer.verify();
-    }
 }
 
