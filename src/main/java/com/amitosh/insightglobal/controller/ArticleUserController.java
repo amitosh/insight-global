@@ -51,7 +51,7 @@ public class ArticleUserController
             description = "Returns the author's about text and article titles across all result pages.")
     @ApiResponse(responseCode = "200", description = "Author history returned successfully")
     public ResponseEntity<List<String>> getAuthorHistory(
-            @Parameter(description = "Username of the author", example = "alice")
+            @Parameter(description = "Username of the author", example = "coloneltcb")
             @RequestParam String username)
     {
         if (!StringUtils.hasText(username))
