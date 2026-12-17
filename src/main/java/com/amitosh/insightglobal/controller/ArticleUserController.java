@@ -54,6 +54,11 @@ public class ArticleUserController
             @Parameter(description = "Username of the author", example = "alice")
             @RequestParam String username)
     {
+        if (!StringUtils.hasText(username))
+        {
+            throw new IllegalArgumentException("Username must not be blank");
+        }
+
         log.info("Starting author history request");
         List<String> history = new ArrayList<>();
 
