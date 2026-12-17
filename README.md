@@ -30,13 +30,13 @@ From the project root, run:
 The service starts on port `8080` by default. Request an author's history with:
 
 ```text
-http://localhost:8080/api/article_users?username=alice
+http://localhost:8080/api/article_users?username=coloneltcb
 ```
 
 For example, using `curl`:
 
 ```powershell
-curl.exe "http://localhost:8080/api/article_users?username=alice"
+curl.exe "http://localhost:8080/api/article_users?username=coloneltcb"
 ```
 
 ## API documentation
@@ -62,7 +62,7 @@ Start the container and map its port `8080` to the host:
 docker run --rm -p 8080:8080 insight-global
 ```
 
-The API is then available at `http://localhost:8080/api/article_users?username=alice`. The container needs internet access to call the upstream JSONMock APIs.
+The API is then available at `http://localhost:8080/api/article_users?username=coloneltcb`. The container needs internet access to call the upstream JSONMock APIs.
 
 ## Run the tests
 
